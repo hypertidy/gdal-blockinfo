@@ -1,0 +1,32 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 18 * * 1"  # weekly, to catch conda-forge GDAL changes
+  workflow_dispatch:
+
+jobs:
+  conda:
+    name: conda-forge GDAL ${{ matrix.gdal }} (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        gdal: ["3.12", "3.13"]
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-name: blockinfo
+          create-args: >-
+            libgdal-core=${{ matrix.gdal }} libgdal-netcdf=${{ matrix.gdal }} libgdal-arrow-parquet=${{ matrix.gdal }} cmake ninja cxx-compiler
+      - run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build
+      - run: ctest --test-dir build --output-on-failure

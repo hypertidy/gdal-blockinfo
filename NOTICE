@@ -1,0 +1,5 @@
+gdal-blockinfo
+Copyright 2026 Michael Sumner
+
+A GDAL plugin that lists the raw blocks (chunks, tiles) of rasters and
+multidimensional arrays as tables of byte references.
