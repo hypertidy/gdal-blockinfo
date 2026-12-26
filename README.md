@@ -5,6 +5,8 @@ arrays (chunks, tiles) as tables of byte references: one row per block,
 with its file, offset, size and codec. The table is the input that virtual
 stores (kerchunk, Icechunk, byterefs) are built from.
 
+One of the [gdal-plugins](https://github.com/mdsumner/osgeo-upstream/tree/main/gdal-plugins) family.
+
 Status: early (stage 1 of the
 [plan](https://claude.ai/artifact/2q61MfAumPum1uUJ6V1f2P)). Commands and
 columns follow the `gdal mdim get-refs` draft,
